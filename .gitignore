@@ -1,0 +1,9 @@
+# Ignorar arquivos fonte completos
+source/
+
+# Ignorar estado local
+state.json
+
+# Cache Python
+__pycache__/
+*.pyc
