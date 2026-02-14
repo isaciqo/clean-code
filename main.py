@@ -60,6 +60,13 @@ def git_commit(message):
         logger.error("Git command failed", exc_info=True)
         raise
 
+def git_push():
+    try:
+        subprocess.run(["git", "push", "origin", "main"], check=True)
+        logger.info("Push successful.")
+    except subprocess.CalledProcessError:
+        logger.error("Git push failed", exc_info=True)
+        raise
 
 # ---------------------------
 # Dice
@@ -127,10 +134,11 @@ def main():
         logger.info(f"Committed part {part['part_number']}")
 
         if state["commits_done_today"] < state["daily_target"]:
-            delay = part.get("recommended_delay_minutes", 1) * 60
+            # delay = part.get("recommended_delay_minutes", 1) * 60
+            delay = 1 * 60
             logger.info(f"Sleeping for {delay} seconds...")
             time.sleep(delay)
-
+    git_push()
     logger.info("Daily target achieved.")
 
 
